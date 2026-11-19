@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B4332">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -17,7 +17,7 @@
   --cream:#FDF8ED; --cream-dark:#F5ECD7; --cream-soft:#FAF3E0;
   --gold:#C9A84C; --gold-light:#E8D48B; --gold-dark:#8B6914;
   --green-deep:#1B4332; --green-mid:#2D6A4F; --green-light:#52B788; --green-pale:#D8F3DC;
-  --brown:#5C4033; --text:#2C1810; --text-soft:#5C4033; --text-mute:#8B7355;
+  --brown:#5C4033; --text:#2C1810; --text-soft:#5C4033; --text-mute:#7A6448;
   --white:#FFFFFF;
   --shadow:0 4px 24px rgba(27,67,50,0.10); --shadow-lg:0 8px 32px rgba(27,67,50,0.16);
   --radius:18px; --radius-sm:12px; --ar-size:1.55rem;
@@ -26,7 +26,7 @@
   --cream:#0F1B14; --cream-dark:#162520; --cream-soft:#1A2A22;
   --gold:#D4B968; --gold-light:#E8D48B; --gold-dark:#B8941F;
   --green-deep:#52B788; --green-mid:#74C69D; --green-light:#95D5B2; --green-pale:#1A3A2A;
-  --brown:#A07855; --text:#F0E8D0; --text-soft:#D4C49C; --text-mute:#9A8B6A;
+  --brown:#A07855; --text:#F0E8D0; --text-soft:#D4C49C; --text-mute:#ADA07F;
   --white:#1A2A22;
   --shadow:0 4px 24px rgba(0,0,0,0.30); --shadow-lg:0 8px 32px rgba(0,0,0,0.45);
 }
@@ -247,6 +247,9 @@ body::before{content:'';position:fixed;inset:0;opacity:0.025;background-image:re
 .empty{padding:40px 20px;text-align:center;color:var(--text-mute);font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic}
 .section-divider{display:flex;align-items:center;gap:12px;padding:16px;color:var(--gold-dark);font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;letter-spacing:1px}
 .section-divider::before,.section-divider::after{content:'';flex:1;height:1px;background:var(--gold);opacity:.4}
+
+/* Zoom is allowed for reading; taps on controls must not double-tap zoom (tasbih). */
+button,a,[onclick],[role=button],.icon-btn{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -264,6 +267,7 @@ body::before{content:'';position:fixed;inset:0;opacity:0.025;background-image:re
       <button class="icon-btn" id="lang-btn" onclick="toggleLang()" title="Language">A/<span style="font-family:Amiri">ع</span></button>
       <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Theme">🌙</button>
       <button class="icon-btn" id="tour-btn" onclick="SabilTour.start()" title="جولة في التطبيق · App tour" aria-label="جولة في التطبيق · App tour" style="font-weight:700">؟</button>
+      <a class="icon-btn" id="sabil-btn" href="https://sabil-app.netlify.app/" aria-label="العودة إلى سبيل · Back to Sabil" title="سبيل · Sabil" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></a>
       <button class="icon-btn" id="settings-btn" onclick="goPage('settings')" title="Settings">⚙</button>
     </div>
   </header>
@@ -1421,6 +1425,7 @@ function setHaptic(h){ STATE.haptic = h; saveState(); syncSettingsUI(); if(h==='
 function applyLang(){
   document.documentElement.setAttribute('lang', STATE.lang);
   document.body.setAttribute('dir', STATE.lang==='ar' ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('dir', STATE.lang==='ar' ? 'rtl' : 'ltr');
   document.getElementById('brand-en').style.display = STATE.lang==='ar'?'none':'block';
   document.getElementById('brand-ar').style.display = STATE.lang==='ar'?'block':'none';
   // i18n labels
