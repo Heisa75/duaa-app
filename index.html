@@ -450,6 +450,10 @@ button,a,[onclick],[role=button],.icon-btn{touch-action:manipulation}
       <div id="about-text" style="padding:0 4px;font-size:.85rem;color:var(--text-mute);line-height:1.55;text-align:center">
         Duaa is part of the Sabil family of Islamic apps.<br>Content compiled from Hisn al-Muslim and authentic ahadith.<br>Made with care 🤲
       </div>
+      <div id="disclaimer-text" style="margin:12px 4px 0;padding-top:10px;border-top:1px solid var(--line,rgba(0,0,0,.1));font-size:.78rem;color:var(--text-mute);line-height:1.7;text-align:center"></div>
+      <div style="text-align:center;margin-top:10px">
+        <a id="report-link" href="mailto:myapps2026@hotmail.com" style="display:inline-block;padding:8px 14px;border-radius:99px;border:1px solid var(--line,rgba(0,0,0,.15));color:var(--text-mute);text-decoration:none;font-size:.78rem;font-weight:600"></a>
+      </div>
     </div>
   </section>
 
@@ -1439,6 +1443,19 @@ function applyLang(){
     about.innerHTML = STATE.lang==='ar'
       ? 'دعاء جزء من عائلة تطبيقات سبيل الإسلامية.<br>المحتوى مأخوذ من حصن المسلم والأحاديث الصحيحة.<br>صُنع بعناية 🤲'
       : 'Duaa is part of the Sabil family of Islamic apps.<br>Content compiled from Hisn al-Muslim and authentic ahadith.<br>Made with care 🤲';
+  }
+  // disclaimer and the report link, in the chosen language
+  var disc = document.getElementById('disclaimer-text');
+  if(disc){
+    disc.innerHTML = STATE.lang==='ar'
+      ? 'لا تؤاخذونا على سهو أو خطأ غير مقصود. هذا التطبيق للتعليم والتذكير، ولا يُستفتى به؛ وللأحكام يُرجع إلى أهل العلم.<br>وإن وجدت ملاحظة أو خطأً فأخبرنا ونصلحه بإذن الله.'
+      : 'Please forgive any unintended slip or error. This app is for learning and reminder, not for religious rulings — for those, ask a qualified scholar.<br>If you find a mistake or have a suggestion, tell us and we will put it right, God willing.';
+  }
+  var rep = document.getElementById('report-link');
+  if(rep){
+    var subj = STATE.lang==='ar' ? 'ملاحظة أو خطأ في تطبيق دعاء' : 'Duaa — issue or suggestion';
+    rep.href = 'mailto:myapps2026@hotmail.com?subject=' + encodeURIComponent(subj);
+    rep.textContent = STATE.lang==='ar' ? '✉️ أبلغنا عن خطأ أو اقتراح' : '✉️ Report an issue or suggestion';
   }
   // search placeholder
   var si = document.getElementById('search-input');
