@@ -78,7 +78,7 @@ body::before{content:'';position:fixed;inset:0;opacity:0.025;background-image:re
 
 .verse-card{margin:14px 16px;padding:20px 18px;border-radius:var(--radius);background:var(--cream-soft);border:1px solid var(--cream-dark);position:relative}
 .verse-label{font-size:.7rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold-dark);font-weight:600;margin-bottom:10px}
-.verse-ar{font-family:'Amiri',serif;font-size:1.35rem;line-height:2;text-align:right;direction:rtl;color:var(--text);margin-bottom:8px}
+.verse-ar{font-family:'Amiri',serif;font-size:1.35rem;line-height:2;text-align:right;direction:rtl;color:var(--text);margin-bottom:8px}.verse-ar.qr{line-height:2.6}
 .verse-en{font-family:'Cormorant Garamond',serif;font-size:1rem;line-height:1.55;color:var(--text-soft);font-style:italic}
 .verse-src{margin-top:8px;font-size:.74rem;color:var(--text-mute)}
 
@@ -243,6 +243,12 @@ body::before{content:'';position:fixed;inset:0;opacity:0.025;background-image:re
 [data-fs="m"] .card-ar{font-size:1.55rem;line-height:2.1}
 [data-fs="l"] .card-ar{font-size:1.85rem;line-height:2.25}
 [data-fs="xl"] .card-ar{font-size:2.1rem;line-height:2.4}
+/* Qur'anic passages carry pause marks drawn above the line; without extra room they
+   crowd the gap and read as belonging to the line above. Short duas stay compact. */
+[data-fs="s"] .card-ar.qr{line-height:2.5}
+[data-fs="m"] .card-ar.qr{line-height:2.65}
+[data-fs="l"] .card-ar.qr{line-height:2.8}
+[data-fs="xl"] .card-ar.qr{line-height:2.95}
 
 .empty{padding:40px 20px;text-align:center;color:var(--text-mute);font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic}
 .section-divider{display:flex;align-items:center;gap:12px;padding:16px;color:var(--gold-dark);font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;letter-spacing:1px}
@@ -264,7 +270,7 @@ button,a,[onclick],[role=button],.icon-btn{touch-action:manipulation}
       </div>
     </div>
     <div class="hdr-tools">
-      <button class="icon-btn" id="lang-btn" onclick="toggleLang()" title="Language">A/<span style="font-family:Amiri">ع</span></button>
+      <button class="icon-btn" id="lang-btn" onclick="toggleLang()" title="Language"><span dir="ltr" style="white-space:nowrap;font-size:14px">A/<span style="font-family:Amiri">ع</span></span></button>
       <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Theme">🌙</button>
       <button class="icon-btn" id="tour-btn" onclick="SabilTour.start()" title="جولة في التطبيق · App tour" aria-label="جولة في التطبيق · App tour" style="font-weight:700">؟</button>
       <a class="icon-btn" id="sabil-btn" href="https://sabil-app.netlify.app/" aria-label="العودة إلى سبيل · Back to Sabil" title="سبيل · Sabil" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></a>
@@ -725,8 +731,19 @@ function removeTasbihFullscreen(){
 }
 // Remove full-screen handler when leaving tasbih
 // ============ NAVIGATION ============
-function goPage(name){
+// Qur'anic pause marks (U+06D6–U+06DC: ۖ ۗ ۘ ۙ ۚ ۛ ۜ) belong on the last letter of
+// their word. In the stored text most follow a space, so they attach to the space
+// and can drop onto the next line alone. Display only: the stored text is unchanged.
+function joinMarks(t){ return String(t==null?'':t).replace(/[ \u00A0]+(?=[\u06D6-\u06DC])/g, ''); }
+function goPage(name, opts){
   removeTasbihFullscreen();
+  // Record the move so the phone's back button returns to the previous screen.
+  // A move made BY the back button (fromHistory) must not record a new step.
+  if(!(opts && opts.fromHistory)){
+    var cur = history.state && history.state.page;
+    if(opts && opts.replace) history.replaceState({page:name}, '');
+    else if(cur !== name) history.pushState({page:name}, '');
+  }
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
   var el = document.getElementById('page-'+name);
   if(el) el.classList.add('active');
@@ -827,7 +844,7 @@ function renderHome(){
   var dt = new Date();
   var idx = (dt.getFullYear()*1000 + dt.getMonth()*32 + dt.getDate()) % verses.length;
   var v = verses[idx];
-  document.getElementById('verse-ar').textContent = v.ar;
+  var va = document.getElementById('verse-ar'); va.textContent = joinMarks(v.ar); va.classList.toggle('qr', /[\u06D6-\u06DC]/.test(v.ar));
   document.getElementById('verse-en').textContent = v.en;
   document.getElementById('verse-src').textContent = v.src;
   document.getElementById('verse-label').textContent = STATE.lang==='ar'?'تأمل اليوم':'Reflection for today';
@@ -961,7 +978,8 @@ function makeAdhkarCard(item, scope){
 
   var arDiv = document.createElement('div');
   arDiv.className = 'card-ar';
-  arDiv.textContent = ar;
+  arDiv.textContent = joinMarks(ar);
+  if(/[\u06D6-\u06DC]/.test(ar)) arDiv.classList.add('qr');
   card.appendChild(arDiv);
 
   if(translit){
@@ -1345,8 +1363,23 @@ function openAsma(a){
   if(card) card.scrollTop = 0;
 
   document.getElementById('asma-modal').classList.add('show');
+  history.pushState({page:(history.state&&history.state.page)||'home', modal:'asma'}, '');
 }
-function closeAsmaModal(){ document.getElementById('asma-modal').classList.remove('show'); }
+function closeAsmaModal(){
+  document.getElementById('asma-modal').classList.remove('show');
+  // closed with the X or a tap outside: drop the step that opening it added
+  if(history.state && history.state.modal==='asma') history.back();
+}
+// Back button: close an open name card first, otherwise return to the previous screen.
+window.addEventListener('popstate', function(e){
+  var m = document.getElementById('asma-modal');
+  if(m && m.classList.contains('show')){ m.classList.remove('show'); return; }
+  var target = (e.state && e.state.page) || 'home';
+  var active = document.querySelector('.page.active');
+  if(!active || active.id !== 'page-'+target){ goPage(target, {fromHistory:true}); window.scrollTo(0,0); }
+});
+// The screen the app opens on is the first step.
+history.replaceState({page:'home'}, '');
 function startNameTasbih(){
   if(!_selectedName) return;
   // add as new tasbih counter at top
@@ -1698,7 +1731,7 @@ function resetData(){
 </script>
 <script>
 (function () {
-  function go(p) { var cur = document.querySelector('.page.active'); if (!cur || cur.id !== 'page-' + p) { goPage(p); window.scrollTo(0, 0); } }
+  function go(p) { var cur = document.querySelector('.page.active'); if (!cur || cur.id !== 'page-' + p) { goPage(p, {replace:true}); window.scrollTo(0, 0); } }
   SabilTour.init({
     key: 'duaa_tour', appName: { ar: 'دعاء', en: 'Duaa' },
     lang: function () { return STATE.lang === 'ar' ? 'ar' : 'en'; },
