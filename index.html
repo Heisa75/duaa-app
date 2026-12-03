@@ -257,9 +257,46 @@ body::before{content:'';position:fixed;inset:0;opacity:0.025;background-image:re
 
 /* Zoom is allowed for reading; taps on controls must not double-tap zoom (tasbih). */
 button,a,[onclick],[role=button],.icon-btn{touch-action:manipulation}
+/* ── refreshed look: one icon style, a single header menu, a ring counter ── */
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.hdr-tools{position:relative}
+.menu-btn{width:42px;height:42px;border-radius:50%;background:var(--white);border:1px solid var(--cream-dark);color:var(--green-deep)}
+.hdr-menu{position:absolute;top:50px;inset-inline-end:0;z-index:60;min-width:210px;background:var(--white);border:1px solid var(--cream-dark);border-radius:16px;box-shadow:0 12px 32px rgba(27,67,50,.16);padding:6px}
+.hdr-menu[hidden]{display:none}
+.menu-item{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border:none;background:none;border-radius:11px;color:var(--text);font-family:inherit;font-size:1rem;cursor:pointer;text-decoration:none;text-align:start}
+.menu-item .ic{color:var(--gold-dark)}
+.menu-item:hover,.menu-item:focus-visible{background:var(--cream-soft)}
+.quick-icon{width:40px;height:40px;border-radius:12px;background:var(--cream-dark);display:grid;place-items:center;color:var(--gold-dark);font-size:0}
+.quick-count{font-size:.8rem;color:var(--text-mute);font-variant-numeric:tabular-nums}
+.quick-btn{border-radius:18px}
+.quick-wide{background:linear-gradient(90deg,var(--white),var(--cream-soft))}
+.nav-icon{font-size:0}
+.nav-icon .ic{width:22px;height:22px;padding:3px 0;box-sizing:content-box;transition:background .18s ease}
+.nav-btn.active .nav-icon .ic{background:var(--green-pale);border-radius:12px;padding:3px 14px}
+.card{border-radius:20px}
+.tap-ring{order:2;width:60px;height:60px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--p,0deg), var(--cream-dark) 0)}
+.tap-n{width:50px;height:50px;border-radius:50%;background:var(--cream-soft);display:grid;place-items:center;font:700 17px 'Amiri',serif;color:var(--green-deep);font-variant-numeric:tabular-nums}
+.tap-ring.full .tap-n{background:var(--green-deep);color:var(--cream)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l7-7"/></symbol>
+<symbol id="i-hands" viewBox="0 0 24 24"><path d="M8 21v-4l-3-4V8a1.5 1.5 0 0 1 3 0v4M16 21v-4l3-4V8a1.5 1.5 0 0 0-3 0v4M8 12l2-6a1.4 1.4 0 0 1 2.7.6L11 13M16 12l-2-6a1.4 1.4 0 0 0-2.7.6"/></symbol>
+<symbol id="i-beads" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="7.5" cy="7.5" r="1.6"/><circle cx="16.5" cy="7.5" r="1.6"/><circle cx="6" cy="12.5" r="1.6"/><circle cx="18" cy="12.5" r="1.6"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/><path d="M12 19v3"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M12 3v2M4.9 6.9l1.4 1.4M3 13h2M19 13h2M17.7 8.3l1.4-1.4M3 20h18"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5V14M12 17h.01"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.2M12 18.8V21M4.2 7.5l1.9 1.1M17.9 15.4l1.9 1.1M4.2 16.5l1.9-1.1M17.9 8.6l1.9-1.1"/><circle cx="12" cy="12" r="6.2"/></symbol>
+</defs></svg>
 <div class="app">
 
   <header class="hdr">
@@ -271,11 +308,14 @@ button,a,[onclick],[role=button],.icon-btn{touch-action:manipulation}
       </div>
     </div>
     <div class="hdr-tools">
-      <button class="icon-btn" id="lang-btn" onclick="toggleLang()" title="Language"><span dir="ltr" style="white-space:nowrap;font-size:14px">A/<span style="font-family:Amiri">ع</span></span></button>
-      <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Theme">🌙</button>
-      <button class="icon-btn" id="tour-btn" onclick="SabilTour.start()" title="جولة في التطبيق · App tour" aria-label="جولة في التطبيق · App tour" style="font-weight:700">؟</button>
-      <a class="icon-btn" id="sabil-btn" href="https://sabil-app.netlify.app/" aria-label="العودة إلى سبيل · Back to Sabil" title="سبيل · Sabil" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></a>
-      <button class="icon-btn" id="settings-btn" onclick="goPage('settings')" title="Settings">⚙</button>
+      <button class="icon-btn menu-btn" id="menu-btn" onclick="toggleMenu(event)" aria-haspopup="true" aria-expanded="false" aria-label="القائمة · Menu" title="القائمة · Menu"><svg class="ic" aria-hidden="true"><use href="#i-dots"/></svg></button>
+      <div class="hdr-menu" id="hdr-menu" hidden>
+        <button class="menu-item" id="lang-btn" onclick="toggleLang();closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span data-en="العربية" data-ar="English">العربية</span></button>
+        <button class="menu-item" id="theme-btn" onclick="toggleTheme();closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span class="mi-label">الوضع الداكن</span></button>
+        <button class="menu-item" id="tour-btn" onclick="closeMenu();SabilTour.start()"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span data-en="App tour" data-ar="جولة في التطبيق">App tour</span></button>
+        <button class="menu-item" id="settings-btn" onclick="closeMenu();goPage('settings')"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span data-en="Settings" data-ar="الإعدادات">Settings</span></button>
+        <a class="menu-item" id="sabil-btn" href="https://sabil-app.netlify.app/"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-en="Back to Sabil" data-ar="العودة إلى سبيل">Back to Sabil</span></a>
+      </div>
     </div>
   </header>
 
@@ -301,29 +341,31 @@ button,a,[onclick],[role=button],.icon-btn{touch-action:manipulation}
 
     <div class="quick">
       <button class="quick-btn" id="qb-morning" onclick="openTimeAdhkar('morning')">
-        <span class="quick-icon">🌅</span>
+        <span class="quick-icon"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></span>
         <span class="quick-title" data-en="Morning" data-ar="الصباح">Morning</span>
         <span class="quick-sub" data-en="Adhkar al-sabah" data-ar="أذكار الصباح">Adhkar al-sabah</span>
         <span class="quick-progress"><span class="quick-progress-fill" id="prog-morning" style="width:0%"></span></span>
+        <span class="quick-count" id="cnt-morning"></span>
       </button>
       <button class="quick-btn" id="qb-evening" onclick="openTimeAdhkar('evening')">
-        <span class="quick-icon">🌙</span>
+        <span class="quick-icon"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span>
         <span class="quick-title" data-en="Evening" data-ar="المساء">Evening</span>
         <span class="quick-sub" data-en="Adhkar al-masa" data-ar="أذكار المساء">Adhkar al-masa</span>
         <span class="quick-progress"><span class="quick-progress-fill" id="prog-evening" style="width:0%"></span></span>
+        <span class="quick-count" id="cnt-evening"></span>
       </button>
       <button class="quick-btn" id="qb-sleep" onclick="openTimeAdhkar('sleep')">
-        <span class="quick-icon">🛏</span>
+        <span class="quick-icon"><svg class="ic" aria-hidden="true"><use href="#i-bed"/></svg></span>
         <span class="quick-title" data-en="Before Sleep" data-ar="قبل النوم">Before Sleep</span>
         <span class="quick-sub" data-en="Night protection" data-ar="حصن الليل">Night protection</span>
       </button>
       <button class="quick-btn" onclick="goPage('tasbih')">
-        <span class="quick-icon">📿</span>
+        <span class="quick-icon"><svg class="ic" aria-hidden="true"><use href="#i-beads"/></svg></span>
         <span class="quick-title" data-en="Tasbih" data-ar="التسبيح">Tasbih</span>
         <span class="quick-sub" data-en="Counter" data-ar="عدّاد">Counter</span>
       </button>
       <button class="quick-btn quick-wide" onclick="openTimeAdhkar('ruqyah')">
-        <span class="quick-icon">🤲</span>
+        <span class="quick-icon"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
         <span class="quick-title" data-en="Ruqyah" data-ar="الرقية الشرعية">Ruqyah</span>
         <span class="quick-sub" data-en="From the Qur'an and the Sunnah" data-ar="من القرآن والسنة">From the Qur'an and the Sunnah</span>
       </button>
@@ -506,12 +548,12 @@ button,a,[onclick],[role=button],.icon-btn{touch-action:manipulation}
 </div>
 
 <nav class="nav">
-  <button class="nav-btn active" data-page="home" onclick="goPage('home')"><span class="nav-icon">🏠</span><span class="nav-label" data-en="Home" data-ar="الرئيسية">Home</span></button>
-  <button class="nav-btn" data-page="adhkar" onclick="goPage('adhkar')"><span class="nav-icon">🌿</span><span class="nav-label" data-en="Adhkar" data-ar="الأذكار">Adhkar</span></button>
-  <button class="nav-btn" data-page="duas" onclick="goPage('duas')"><span class="nav-icon">🤲</span><span class="nav-label" data-en="Duas" data-ar="الأدعية">Duas</span></button>
-  <button class="nav-btn" data-page="tasbih" onclick="goPage('tasbih')"><span class="nav-icon">📿</span><span class="nav-label" data-en="Tasbih" data-ar="تسبيح">Tasbih</span></button>
-  <button class="nav-btn" data-page="names" onclick="goPage('names')"><span class="nav-icon">✨</span><span class="nav-label" data-en="Names" data-ar="الأسماء">Names</span></button>
-  <button class="nav-btn" data-page="search" onclick="goPage('search')"><span class="nav-icon">🔎</span><span class="nav-label" data-en="Search" data-ar="بحث">Search</span></button>
+  <button class="nav-btn active" data-page="home" onclick="goPage('home')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span><span class="nav-label" data-en="Home" data-ar="الرئيسية">Home</span></button>
+  <button class="nav-btn" data-page="adhkar" onclick="goPage('adhkar')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></span><span class="nav-label" data-en="Adhkar" data-ar="الأذكار">Adhkar</span></button>
+  <button class="nav-btn" data-page="duas" onclick="goPage('duas')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-hands"/></svg></span><span class="nav-label" data-en="Duas" data-ar="الأدعية">Duas</span></button>
+  <button class="nav-btn" data-page="tasbih" onclick="goPage('tasbih')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-beads"/></svg></span><span class="nav-label" data-en="Tasbih" data-ar="تسبيح">Tasbih</span></button>
+  <button class="nav-btn" data-page="names" onclick="goPage('names')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><span class="nav-label" data-en="Names" data-ar="الأسماء">Names</span></button>
+  <button class="nav-btn" data-page="search" onclick="goPage('search')"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><span class="nav-label" data-en="Search" data-ar="بحث">Search</span></button>
 </nav>
 
 <script>
@@ -687,7 +729,7 @@ function fmtGregorian(){
   var d = new Date();
   var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var monthsAr = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  if(STATE.lang==='ar') return d.getDate()+' '+monthsAr[d.getMonth()]+' '+d.getFullYear();
+  if(STATE.lang==='ar') return arNum(d.getDate())+' '+monthsAr[d.getMonth()]+' '+arNum(d.getFullYear());
   return months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
 }
 function fmtHijri(){
@@ -741,6 +783,8 @@ function removeTasbihFullscreen(){
 // Qur'anic pause marks (U+06D6–U+06DC: ۖ ۗ ۘ ۙ ۚ ۛ ۜ) belong on the last letter of
 // their word. In the stored text most follow a space, so they attach to the space
 // and can drop onto the next line alone. Display only: the stored text is unchanged.
+function arNum(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+function N(n){ return STATE.lang==='ar' ? arNum(n) : String(n); }
 function joinMarks(t){ return String(t==null?'':t).replace(/[ \u00A0]+(?=[\u06D6-\u06DC])/g, ''); }
 function goPage(name, opts){
   removeTasbihFullscreen();
@@ -799,9 +843,10 @@ function renderHome(){
 
   var maxStreak = Math.max(STATE.streak.morning||0, STATE.streak.evening||0);
   var streakText = STATE.lang==='ar'
-    ? (maxStreak>0 ? maxStreak+' يوم متتالي' : 'ابدأ سلسلتك اليوم')
+    ? (maxStreak===1 ? 'يوم واحد على التوالي' : maxStreak===2 ? 'يومان على التوالي' : maxStreak>=3 && maxStreak<=10 ? arNum(maxStreak)+' أيام على التوالي' : maxStreak>10 ? arNum(maxStreak)+' يومًا على التوالي' : 'ابدأ سلسلتك اليوم')
     : (maxStreak>0 ? maxStreak+'-day streak' : 'Begin your streak today');
   document.getElementById('streak-text').textContent = streakText;
+  paintQuickCounts();
 
   var morningTotal = DATA.morning.length;
   var morningDone = STATE.progress.morningDone.length;
@@ -899,7 +944,7 @@ function updateRestartBar(key){
   var items = DATA[key] || [], b = bucketOf(key), ar = STATE.lang==='ar';
   var doneN = items.filter(function(it){ return (b[it.id]||0) >= (it.minCount||it.count||1); }).length;
   var any = items.some(function(it){ return (b[it.id]||0) > 0; });
-  nEl.textContent = ar ? 'أتممت '+doneN+' من '+items.length : doneN+' of '+items.length+' done';
+  nEl.textContent = ar ? 'أتممت '+arNum(doneN)+' من '+arNum(items.length) : doneN+' of '+items.length+' done';
   btn.hidden = !any;
 }
 /* Sections read more than once a day start fresh by themselves:
@@ -1034,8 +1079,8 @@ function makeAdhkarCard(item, scope){
       card.classList.toggle('card-min', !full && minC && cur >= minC);
       rs.hidden = cur === 0;
       if(count === 1) lab.innerHTML = full ? '<b>'+(ar?'✓ تم':'✓ Done')+'</b>' : (ar?'اضغط عند القراءة':'Tap when read');
-      else if(minC && cur >= minC && !full) lab.innerHTML = '<b>✓ '+minC+'</b> · '+cur+' '+(ar?'من ':'of ')+count+(ar?' — أكمل أو انتقل':' — go on or move on');
-      else lab.innerHTML = full ? '<b>'+(ar?'✓ تم · ':'✓ Done · ')+count+'</b>' : '<b>'+cur+'</b> '+(ar?'من ':'of ')+count;
+      else if(minC && cur >= minC && !full) lab.innerHTML = '<b>✓ '+N(minC)+'</b>'+(ar?' — أكمل أو انتقل':' — go on or move on');
+      else lab.innerHTML = full ? '<b>'+(ar?'✓ تم':'✓ Done')+'</b>' : (ar?'اضغط عند كل قراءة':'Tap for each reading');
     };
     var tickFn = function(){
       var rolled = applyRollover();
@@ -1075,30 +1120,16 @@ function makeAdhkarCard(item, scope){
   return card;
 }
 function buildBeads(count){
-  if(count <= 10){
-    var row = document.createElement('div'); row.className = 'bd-row'; row.setAttribute('aria-hidden','true');
-    var beads = [];
-    for(var k=0; k<count; k++){ var b = document.createElement('span'); b.className = 'bd' + (count===1?' bd-one':''); row.appendChild(b); beads.push(b); }
-    return { el: row, paint: function(cur){ beads.forEach(function(b, k){ b.className = 'bd' + (count===1?' bd-one':'') + (k < cur ? ' on' : '') + (k === cur && cur < count && count > 1 ? ' cur' : ''); }); } };
-  }
-  // larger counts: a small masbaha ring, in rounds like the tasbih page
-  var per = msbGeom(count).per;
-  var box = document.createElement('div'); box.className = 'bd-mini'; box.setAttribute('aria-hidden','true');
-  var cx = 50, cy = 50, R = 42, a0 = Math.PI/2 + 0.35, a1 = Math.PI/2 + 2*Math.PI - 0.35, br = per > 24 ? 3.6 : 4.6;
-  var svg = '<svg viewBox="0 0 100 100">';
-  for(var k=0; k<per; k++){
-    var t = per === 1 ? 0.5 : k/(per-1), ang = a0 + t*(a1 - a0);
-    svg += '<circle class="msb-bead" cx="'+(cx + R*Math.cos(ang)).toFixed(1)+'" cy="'+(cy + R*Math.sin(ang)).toFixed(1)+'" r="'+br+'"></circle>';
-  }
-  svg += '<circle class="msb-tassel" cx="50" cy="96" r="3.4"></circle></svg>';
-  box.innerHTML = svg + '<div class="bd-mini-n"></div>';
-  var circles = box.querySelectorAll('circle.msb-bead'), num = box.querySelector('.bd-mini-n');
+  // One ring that fills as you count, with the count itself in the middle.
+  // The whole card is still what you tap; this only shows where you are.
+  var box = document.createElement('div'); box.className = 'tap-ring'; box.setAttribute('aria-hidden','true');
+  var n = document.createElement('span'); n.className = 'tap-n'; box.appendChild(n);
   return { el: box, paint: function(cur){
-    var full = cur >= count, inRound = full ? per : cur % per;
-    if(!full && cur > 0 && inRound === 0) inRound = per;
-    for(var k=0; k<circles.length; k++) circles[k].setAttribute('class', 'msb-bead' + (k < inRound ? ' on' : '') + (!full && inRound < per && k === inRound ? ' cur' : ''));
-    num.textContent = cur;
-  } };
+    cur = Math.min(cur, count);
+    box.style.setProperty('--p', (count ? cur/count*360 : 0).toFixed(1)+'deg');
+    box.classList.toggle('full', cur >= count);
+    n.textContent = cur >= count && count === 1 ? '✓' : N(cur)+'/'+N(count);
+  }};
 }
 function scrollToNextAdhkar(card){
   var n = card.nextElementSibling;
@@ -1115,7 +1146,15 @@ function markAdhkarDone(scope, id){
   }
   STATE.progress.lastDate = todayKey();
 }
+function paintQuickCounts(){
+  [['morning','morningDone'],['evening','eveningDone']].forEach(function(x){
+    var el = document.getElementById('cnt-'+x[0]); if(!el) return;
+    var total = DATA[x[0]].length, done = Math.min(STATE.progress[x[1]].length, total), ar = STATE.lang==='ar';
+    el.textContent = done >= total ? (ar ? '✓ تمّت' : '✓ Done') : (ar ? arNum(done)+' من '+arNum(total) : done+' of '+total);
+  });
+}
 function updateHomeProgress(){
+  paintQuickCounts();
   var morningTotal = DATA.morning.length;
   var morningDone = STATE.progress.morningDone.length;
   var pm = document.getElementById('prog-morning');
@@ -1269,15 +1308,15 @@ function msbPaint(){
     if(!el) continue;
     el.setAttribute('class', 'msb-bead' + (k < inRound ? ' on' : '') + (!full && k === inRound % per && !(inRound === per) ? ' cur' : ''));
   }
-  var ce = document.getElementById('msb-count'); if(ce) ce.textContent = cnt;
+  var ce = document.getElementById('msb-count'); if(ce) ce.textContent = N(cnt);
   var of = document.getElementById('msb-of');
   if(of){
     var rounds = Math.ceil(c.target / per);
     var round = Math.min(rounds, Math.floor(Math.max(0, cnt - 1) / per) + 1);
-    of.textContent = (ar ? 'من ' : 'of ') + c.target + (rounds > 1 ? (ar ? ' · الدورة ' : ' · round ') + round + (ar ? ' من ' : '/') + rounds : '');
+    of.textContent = (ar ? 'من ' : 'of ') + N(c.target) + (rounds > 1 ? (ar ? ' · الدورة ' : ' · round ') + N(round) + (ar ? ' من ' : '/') + N(rounds) : '');
   }
   var foot = document.getElementById('msb-foot');
-  if(foot) foot.textContent = (ar ? 'مجموع هذا الذكر: ' : 'This dhikr total: ') + (c.total||0) + ' · ' + (ar ? 'كل التسبيحات: ' : 'All tasbih: ') + (STATE.tasbih.lifetime||0);
+  if(foot) foot.textContent = (ar ? 'مجموع هذا الذكر: ' : 'This dhikr total: ') + N(c.total||0) + ' · ' + (ar ? 'كل التسبيحات: ' : 'All tasbih: ') + N(STATE.tasbih.lifetime||0);
   var chips = document.querySelectorAll('.msb-chip');
   if(chips[ai]){ chips[ai].querySelector('.msb-chip-n').textContent = cnt + '/' + c.target; chips[ai].classList.toggle('done', full); }
 }
@@ -1462,6 +1501,17 @@ function runSearch(){
 // ============ SETTINGS / TOGGLES ============
 function setLang(l){ STATE.lang = l; saveState(); applyLang(); syncSettingsUI(); refreshActivePage(); }
 function toggleLang(){ setLang(STATE.lang==='en'?'ar':'en'); }
+function toggleMenu(e){
+  if(e) e.stopPropagation();
+  var m = document.getElementById('hdr-menu'), b = document.getElementById('menu-btn');
+  m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden));
+}
+function closeMenu(){
+  var m = document.getElementById('hdr-menu'); if(!m || m.hidden) return;
+  m.hidden = true; document.getElementById('menu-btn').setAttribute('aria-expanded','false');
+}
+document.addEventListener('click', function(e){ if(!e.target.closest('.hdr-tools')) closeMenu(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMenu(); });
 function setTheme(t){ STATE.theme = t; saveState(); applyTheme(); syncSettingsUI(); }
 function toggleTheme(){ setTheme(STATE.theme==='light'?'dark':'light'); }
 function setFontSize(f){ STATE.fs = f; saveState(); document.documentElement.setAttribute('data-fs', f); syncSettingsUI(); }
@@ -1505,7 +1555,14 @@ function applyLang(){
 function applyTheme(){
   document.documentElement.setAttribute('data-theme', STATE.theme);
   var btn = document.getElementById('theme-btn');
-  if(btn) btn.textContent = STATE.theme==='dark' ? '☀' : '🌙';
+  if(btn){
+    var dark = STATE.theme==='dark';
+    btn.querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+    var lb = btn.querySelector('.mi-label');
+    lb.dataset.ar = dark ? 'الوضع الفاتح' : 'الوضع الداكن';
+    lb.dataset.en = dark ? 'Light mode' : 'Dark mode';
+    lb.textContent = STATE.lang==='ar' ? lb.dataset.ar : lb.dataset.en;
+  }
 }
 function syncSettingsUI(){
   document.querySelectorAll('[data-set-lang]').forEach(function(b){ b.classList.toggle('active', b.dataset.setLang===STATE.lang); });
@@ -1748,7 +1805,7 @@ function resetData(){
     onClose: function () { go('home'); },
     steps: [
       { before: function () { go('home'); }, h: { ar: 'أهلًا بك في دعاء', en: 'Welcome to Duaa' }, p: { ar: 'أذكار الصباح والمساء والنوم وبعد الصلاة كما في حصن المسلم، ومكتبة الأدعية، والمسبحة، وأسماء الله الحسنى.', en: 'Morning, evening, sleep and after-prayer adhkar as in Hisn al-Muslim, a du\'a library, a tasbih counter and the 99 Names of Allah.' } },
-      { sel: '.hdr-tools', h: { ar: 'اللغة والمظهر', en: 'Language and look' }, p: { ar: 'بدّل بين العربية والإنجليزية، وبين الوضع الفاتح والداكن. و؟ يعيد هذه الجولة، و⚙ للإعدادات مثل حجم الخط والاهتزاز.', en: 'Switch between Arabic and English, and light and dark. ? replays this tour and ⚙ opens settings such as text size and vibration.' } },
+      { sel: '.hdr-tools', h: { ar: 'اللغة والمظهر', en: 'Language and look' }, p: { ar: 'في القائمة ⋯: التبديل بين العربية والإنجليزية، والوضع الفاتح والداكن، وإعادة هذه الجولة، والإعدادات مثل حجم الخط والاهتزاز.', en: 'The ⋯ menu holds language, light and dark, this tour, and settings such as text size and vibration.' } },
       { sel: '.dash-card', h: { ar: 'يومك', en: 'Your day' }, p: { ar: 'التاريخ الميلادي والهجري، وعدد أيامك المتتالية مع الأذكار.', en: 'The Gregorian and Hijri dates, and your streak of days with the adhkar.' } },
       { sel: '.quick', h: { ar: 'ابدأ من هنا', en: 'Start here' }, p: { ar: 'أذكار الصباح والمساء مع شريط يبيّن ما أتممته، وأذكار النوم، والمسبحة.', en: 'Morning and evening adhkar with a bar showing what you have done, the sleep adhkar, and the tasbih.' } },
       { sel: '#adhkar-tabs', before: function () { go('adhkar'); }, h: { ar: 'الأذكار', en: 'Adhkar' }, p: { ar: 'اختر الوقت، واضغط على الذكر ليُعدّ تكراره حتى يكتمل.', en: 'Choose the time, then tap a dhikr to count its repetitions until it is complete.' } },
