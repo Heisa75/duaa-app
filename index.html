@@ -123,6 +123,7 @@ body::before{content:'';position:fixed;inset:0;opacity:0.025;background-image:re
 .bd-mini-n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:600;color:var(--green-deep);font-variant-numeric:tabular-nums;font-family:'Inter',sans-serif}
 .bd-label{font-size:.85rem;color:var(--text-mute);font-variant-numeric:tabular-nums}
 .bd-label b{color:var(--green-deep);font-weight:600}
+.bd-reset.armed{border-color:#c0392b;color:#c0392b;font-weight:700}
 .bd-reset{background:none;border:1px solid var(--cream-dark);color:var(--text-mute);border-radius:10px;min-width:40px;min-height:36px;cursor:pointer;font-family:inherit;font-size:.8rem;padding:0 10px}
 .card.card-done,.card.card-min{border-color:var(--gold)}
 .card.card-done .card-ar{opacity:.72}
@@ -1100,8 +1101,20 @@ function makeAdhkarCard(item, scope){
       saveState(); updateHomeProgress(); paint(); updateRestartBar(scope);
       if(rolled) renderAdhkarList();
     };
+    // Two taps to reset: the first only arms the button for 3 seconds, so a stray
+    // tap while counting can never wipe the count.
+    var armT = null;
+    var disarm = function(){
+      clearTimeout(armT); armT = null; rs.classList.remove('armed');
+      rs.textContent = ar ? 'إعادة' : 'Reset';
+    };
     rs.onclick = function(e){
       e.stopPropagation();
+      if(!armT){
+        rs.classList.add('armed'); rs.textContent = ar ? 'تأكيد؟' : 'Sure?';
+        armT = setTimeout(disarm, 3000); return;
+      }
+      disarm();
       var bucket = bucketOf(scope); bucket[item.id] = 0;
       if(scope==='morning'){ var i1 = STATE.progress.morningDone.indexOf(item.id); if(i1>-1) STATE.progress.morningDone.splice(i1,1); }
       if(scope==='evening'){ var i2 = STATE.progress.eveningDone.indexOf(item.id); if(i2>-1) STATE.progress.eveningDone.splice(i2,1); }
@@ -1112,6 +1125,7 @@ function makeAdhkarCard(item, scope){
     card.addEventListener('click', function(e){
       var el = e.target; while(el && el.nodeType !== 1) el = el.parentElement;
       if(!el || el.closest('.card-fav, .bd-reset, button, a')) return;
+      if(armT) disarm();
       tickFn();
     });
     paint();
