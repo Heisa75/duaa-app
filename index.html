@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1B4332">
+<meta name="theme-color" content="#F2F1ED">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Duaa">
@@ -14,21 +14,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#FDF8ED; --cream-dark:#F5ECD7; --cream-soft:#FAF3E0;
-  --gold:#C9A84C; --gold-light:#E8D48B; --gold-dark:#8B6914;
-  --green-deep:#1B4332; --green-mid:#2D6A4F; --green-light:#52B788; --green-pale:#D8F3DC;
-  --brown:#5C4033; --text:#2C1810; --text-soft:#5C4033; --text-mute:#7A6448;
+  /* Noor · light. Depth is three stacked shadows, not one drop. */
+  --cream:#F2F1ED; --cream-dark:#E9E8E3; --cream-soft:#F7F6F3;
+  --accent:#2E7D63; --accent-2:#7FC9A9; --accent-soft:rgba(46,125,99,.12);
+  --gold:var(--accent); --gold-light:var(--accent-2); --gold-dark:var(--accent);
+  --green-deep:#11161A; --green-mid:var(--accent); --green-light:var(--accent-2); --green-pale:var(--accent-soft);
+  --brown:#5F6873; --text:#11161A; --text-soft:#5F6873; --text-mute:#5F6873;
   --white:#FFFFFF;
-  --shadow:0 4px 24px rgba(27,67,50,0.10); --shadow-lg:0 8px 32px rgba(27,67,50,0.16);
-  --radius:18px; --radius-sm:12px; --ar-size:1.55rem;
+  --shadow:0 1px 2px rgba(17,22,26,.05), 0 10px 22px rgba(17,22,26,.05), 0 28px 56px rgba(17,22,26,.06);
+  --shadow-lg:0 2px 4px rgba(17,22,26,.06), 0 16px 32px rgba(17,22,26,.07), 0 40px 72px rgba(17,22,26,.07);
+  --radius:22px; --radius-sm:14px; --ar-size:1.55rem;
 }
 [data-theme="dark"]{
-  --cream:#0F1B14; --cream-dark:#162520; --cream-soft:#1A2A22;
-  --gold:#D4B968; --gold-light:#E8D48B; --gold-dark:#B8941F;
-  --green-deep:#52B788; --green-mid:#74C69D; --green-light:#95D5B2; --green-pale:#1A3A2A;
-  --brown:#A07855; --text:#F0E8D0; --text-soft:#D4C49C; --text-mute:#ADA07F;
-  --white:#1A2A22;
-  --shadow:0 4px 24px rgba(0,0,0,0.30); --shadow-lg:0 8px 32px rgba(0,0,0,0.45);
+  --cream:#0E1113; --cream-dark:#1B1F22; --cream-soft:#171B1E;
+  --accent:#58C49E; --accent-2:#8FE3C2; --accent-soft:rgba(88,196,158,.16);
+  --gold:var(--accent); --gold-light:var(--accent-2); --gold-dark:var(--accent);
+  --green-deep:#F0F2F1; --green-mid:var(--accent); --green-light:var(--accent-2); --green-pale:var(--accent-soft);
+  --brown:#9AA3A9; --text:#F0F2F1; --text-soft:#9AA3A9; --text-mute:#9AA3A9;
+  --white:#171B1E;
+  --shadow:0 2px 4px rgba(0,0,0,.40), 0 14px 30px rgba(0,0,0,.42), 0 32px 64px rgba(0,0,0,.34);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.5), 0 20px 40px rgba(0,0,0,.5), 0 44px 80px rgba(0,0,0,.4);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior-y:contain}
@@ -46,19 +51,19 @@ body::before{content:'';position:fixed;inset:0;opacity:0.025;background-image:re
 .icon-btn{width:38px;height:38px;border-radius:11px;border:none;background:var(--cream-dark);color:var(--green-deep);display:grid;place-items:center;cursor:pointer;font-size:16px;transition:all .18s ease;font-family:inherit}
 .icon-btn:active{transform:scale(.92)}
 
-.dash-card{margin:8px 16px 18px;padding:22px 20px;border-radius:var(--radius);background:linear-gradient(140deg,var(--green-deep) 0%,var(--green-mid) 100%);color:var(--cream);position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
-.dash-card::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 90% 10%,rgba(232,212,139,.18),transparent 40%),repeating-linear-gradient(45deg,transparent 0,transparent 14px,rgba(232,212,139,.04) 14px,rgba(232,212,139,.04) 15px);pointer-events:none}
+.dash-card{margin:8px 16px 18px;padding:22px 20px;border-radius:var(--radius);background:var(--green-deep);color:#F0F2F1;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.dash-card::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 90% 10%,rgba(255,255,255,.07),transparent 45%),repeating-linear-gradient(45deg,transparent 0,transparent 14px,rgba(255,255,255,.03) 14px,rgba(255,255,255,.03) 15px);pointer-events:none}
 .dash-card>*{position:relative;z-index:1}
 .dash-greet{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;letter-spacing:.5px;margin-bottom:2px}
 .dash-bismillah{font-family:'Scheherazade New',serif;font-size:1.7rem;color:var(--gold-light);margin-bottom:14px;text-align:center;line-height:1}
-.dash-dates{display:flex;justify-content:space-between;margin-top:10px;padding-top:14px;border-top:1px solid rgba(232,212,139,.25);font-size:.86rem}
+.dash-dates{display:flex;justify-content:space-between;margin-top:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:.86rem}
 .dash-date-block{display:flex;flex-direction:column;gap:3px}
 .dash-date-label{color:var(--gold-light);font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;opacity:.85}
 .dash-date-val{font-weight:500}
-.dash-streak{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;background:rgba(232,212,139,.18);border-radius:99px;font-size:.78rem;color:var(--gold-light);margin-top:14px}
+.dash-streak{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;background:rgba(255,255,255,.10);border-radius:99px;font-size:.78rem;color:var(--gold-light);margin-top:14px}
 
-.banner{margin:0 16px 14px;padding:13px 14px;border-radius:var(--radius-sm);background:linear-gradient(110deg,var(--gold-light),var(--cream-dark));border:1px solid var(--gold);display:flex;align-items:center;gap:10px;font-size:.86rem;color:var(--brown);box-shadow:var(--shadow);animation:slideDown .4s ease}
-[data-theme="dark"] .banner{background:linear-gradient(110deg,var(--cream-dark),var(--cream-soft));color:var(--text-soft)}
+.banner{margin:0 16px 14px;padding:13px 14px;border-radius:var(--radius-sm);background:var(--accent-soft);border:1px solid var(--accent-soft);display:flex;align-items:center;gap:10px;font-size:.86rem;color:var(--brown);box-shadow:var(--shadow);animation:slideDown .4s ease}
+[data-theme="dark"] .banner{background:var(--accent-soft);color:var(--text)}
 @keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 .banner-icon{font-size:18px}
 .banner-action{margin-left:auto;background:var(--green-deep);color:var(--cream);border:none;padding:6px 12px;border-radius:8px;font-size:.78rem;font-weight:500;cursor:pointer;font-family:inherit}
@@ -175,8 +180,8 @@ body::before{content:'';position:fixed;inset:0;opacity:0.025;background-image:re
 .tasbih-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
 .tasbih-name{font-family:'Amiri',serif;font-size:1.3rem;color:var(--green-deep);font-weight:700;direction:rtl}
 .tasbih-target{font-size:.78rem;color:var(--text-mute)}
-.tasbih-tap{width:100%;aspect-ratio:2/1;border-radius:var(--radius);background:linear-gradient(135deg,var(--green-deep),var(--green-mid));color:var(--gold-light);border:none;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:600;display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(27,67,50,0.25);transition:transform .08s ease;user-select:none}
-.tasbih-tap::before{content:'';position:absolute;inset:6px;border:1px solid rgba(232,212,139,.25);border-radius:13px;pointer-events:none}
+.tasbih-tap{width:100%;aspect-ratio:2/1;border-radius:var(--radius);background:var(--green-deep);color:#F0F2F1;border:none;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:600;display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(27,67,50,0.25);transition:transform .08s ease;user-select:none}
+.tasbih-tap::before{content:'';position:absolute;inset:6px;border:1px solid rgba(255,255,255,.18);border-radius:13px;pointer-events:none}
 .tasbih-tap:active{transform:scale(.985)}
 .tasbih-tap.target-hit{animation:pulseGold .5s ease}
 @keyframes pulseGold{0%{box-shadow:0 6px 24px rgba(27,67,50,.25)}50%{box-shadow:0 6px 40px rgba(201,168,76,.6)}100%{box-shadow:0 6px 24px rgba(27,67,50,.25)}}
