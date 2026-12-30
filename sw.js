@@ -1,6 +1,6 @@
 // Duaa service worker
 // Bump CACHE_VERSION whenever index.html or other assets change.
-const CACHE_VERSION = 'duaa-v16-2026-12-15';
+const CACHE_VERSION = 'duaa-v17-2026-12-30';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
